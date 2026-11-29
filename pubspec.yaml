@@ -12,6 +12,10 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  # Translations (Arabic and English)
+  flutter_localizations:
+    sdk: flutter
+  intl: any
   material_ui: ^1.1.0
   cupertino_icons: ^1.0.8
 
@@ -21,7 +25,10 @@ dependencies:
 
   # Maps
   google_maps_flutter: ^2.17.0
+  flutter_riverpod: ^3.5.0
 
+  # SVG images (logo animation, category icons)
+  flutter_svg: ^2.0.10
 
 dev_dependencies:
   flutter_test:
@@ -30,3 +37,20 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  # Turns on the generator that builds Dart code from the .arb text files.
+  generate: true
+
+  # Logo files used by the launch animation.
+  assets:
+    - assets/branding/dalyria_pin.svg
+    - assets/branding/dalyria_ring.svg
+
+  # Tajawal font (SIL Open Font License, see assets/fonts/OFL.txt).
+  fonts:
+    - family: Tajawal
+      fonts:
+        - asset: assets/fonts/Tajawal-Regular.ttf
+        - asset: assets/fonts/Tajawal-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Tajawal-Bold.ttf
+          weight: 700

@@ -1,9 +1,12 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'app/dalyria_splash.dart';
 import 'core/config/env.dart';
 import 'features/setup_check/setup_check_screen.dart';
+import 'core/theme/app_theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -22,7 +25,7 @@ Future<void> main() async {
     return;
   }
 
-  runApp(const DalyriaApp());
+  runApp(const ProviderScope(child: DalyriaApp()));
 }
 
 class DalyriaApp extends StatelessWidget {
@@ -32,11 +35,8 @@ class DalyriaApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Dalyria',
-      theme: ThemeData(
-        // Damascene teal from the visual identity.
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF0E6E76)),
-      ),
-      home: const SetupCheckScreen(),
+      theme: AppTheme.light(),
+      home: const DalyriaSplash(child: SetupCheckScreen()),
     );
   }
 }
