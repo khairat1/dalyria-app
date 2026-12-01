@@ -1,3 +1,5 @@
+import 'package:flutter_localizations/flutter_localizations.dart'
+    show GlobalWidgetsLocalizations;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:material_ui/material_ui.dart';
@@ -7,6 +9,7 @@ import 'app/dalyria_splash.dart';
 import 'core/config/env.dart';
 import 'features/setup_check/setup_check_screen.dart';
 import 'core/theme/app_theme.dart';
+import 'l10n/app_localizations.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -34,8 +37,18 @@ class DalyriaApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Dalyria',
+      onGenerateTitle: (context) => AppLocalizations.of(context).appName,
       theme: AppTheme.light(),
+      // Our texts + the standard Material and Widgets texts.
+      // GlobalMaterialLocalizations comes from material_ui, because the
+      // generated list uses the old Flutter one that material_ui can't see.
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ],
+      // Arabic first: it is the fallback for any other phone language.
+      supportedLocales: AppLocalizations.supportedLocales,
       home: const DalyriaSplash(child: SetupCheckScreen()),
     );
   }

@@ -1,0 +1,31 @@
+{
+  "@@locale": "ar",
+  "appName": "دليريا",
+  "@appName": {
+    "description": "The app name"
+  },
+  "navHome": "الرئيسية",
+  "@navHome": {
+    "description": "Bottom bar: Home tab"
+  },
+  "navDiscover": "اكتشف",
+  "@navDiscover": {
+    "description": "Bottom bar: Discover tab"
+  },
+  "navMap": "الخريطة",
+  "@navMap": {
+    "description": "Bottom bar: Map tab"
+  },
+  "navSaved": "المحفوظات",
+  "@navSaved": {
+    "description": "Bottom bar: Saved places tab"
+  },
+  "navProfile": "حسابي",
+  "@navProfile": {
+    "description": "Bottom bar: Profile tab"
+  },
+  "currentLocation": "موقعك الحالي",
+  "@currentLocation": {
+    "description": "Small grey label above the area name in the Home header"
+  }
+}
