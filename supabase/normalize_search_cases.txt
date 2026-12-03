@@ -1,0 +1,17 @@
+# input<TAB>expected. Single source of truth for the SQL function and the Dart function.
+المزة	المزه
+مَزّة	مزه
+مزة 86	مزه 86
+مزة ٨٦	مزه 86
+مزة ۸۶	مزه 86
+إبراهيم	ابراهيم
+أبو رمانة	ابو رمانه
+آمنة	امنه
+باب مصلى	باب مصلي
+مـــزة	مزه
+  باب   توما  	باب توما
+Mezzeh	mezzeh
+MAZZEH 86	mazzeh 86
+Muhajireen	muhajireen
+دمشق القديمة	دمشق القديمه
+	
