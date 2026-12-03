@@ -6,8 +6,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'app/dalyria_splash.dart';
+import 'app/router.dart';
 import 'core/config/env.dart';
-import 'features/setup_check/setup_check_screen.dart';
 import 'core/theme/app_theme.dart';
 import 'l10n/app_localizations.dart';
 
@@ -36,7 +36,7 @@ class DalyriaApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context).appName,
       theme: AppTheme.light(),
       // Our texts + the standard Material and Widgets texts.
@@ -49,7 +49,10 @@ class DalyriaApp extends StatelessWidget {
       ],
       // Arabic first: it is the fallback for any other phone language.
       supportedLocales: AppLocalizations.supportedLocales,
-      home: const DalyriaSplash(child: SetupCheckScreen()),
+      routerConfig: appRouter,
+      // The launch animation covers the first screen on a cold start.
+      builder: (context, child) =>
+          DalyriaSplash(child: child ?? const SizedBox.shrink()),
     );
   }
 }
