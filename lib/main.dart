@@ -8,6 +8,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'app/dalyria_splash.dart';
 import 'app/router.dart';
 import 'core/config/env.dart';
+import 'core/settings/app_settings.dart';
 import 'core/theme/app_theme.dart';
 import 'l10n/app_localizations.dart';
 
@@ -22,6 +23,7 @@ Future<void> main() async {
     );
     // Must be called exactly once, before any other Google sign-in call.
     await GoogleSignIn.instance.initialize(serverClientId: Env.googleWebClientId);
+    await appSettings.load();
   } catch (e) {
     // Show the problem on screen instead of a blank screen / crash.
     runApp(ConfigErrorApp(message: '$e'));
@@ -36,23 +38,28 @@ class DalyriaApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp.router(
-      onGenerateTitle: (context) => AppLocalizations.of(context).appName,
-      theme: AppTheme.light(),
-      // Our texts + the standard Material and Widgets texts.
-      // GlobalMaterialLocalizations comes from material_ui, because the
-      // generated list uses the old Flutter one that material_ui can't see.
-      localizationsDelegates: const [
-        AppLocalizations.delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ],
-      // Arabic first: it is the fallback for any other phone language.
-      supportedLocales: AppLocalizations.supportedLocales,
-      routerConfig: appRouter,
-      // The launch animation covers the first screen on a cold start.
-      builder: (context, child) =>
-          DalyriaSplash(child: child ?? const SizedBox.shrink()),
+    // Rebuilds when the person picks a language on the Account tab.
+    return ValueListenableBuilder<Locale?>(
+      valueListenable: appSettings.locale,
+      builder: (context, locale, child) => MaterialApp.router(
+        onGenerateTitle: (context) => AppLocalizations.of(context).appName,
+        theme: AppTheme.light(),
+        locale: locale,
+        // Our texts + the standard Material and Widgets texts.
+        // GlobalMaterialLocalizations comes from material_ui, because the
+        // generated list uses the old Flutter one that material_ui can't see.
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+        ],
+        // Arabic first: it is the fallback for any other phone language.
+        supportedLocales: AppLocalizations.supportedLocales,
+        routerConfig: appRouter,
+        // The launch animation covers the first screen on a cold start.
+        builder: (context, child) =>
+            DalyriaSplash(child: child ?? const SizedBox.shrink()),
+      ),
     );
   }
 }

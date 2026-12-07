@@ -100,8 +100,204 @@
   "@cityDamascus": {
     "description": "City name on Home"
   },
-  "featuredPlaces": "أماكن مختارة",
+  "featuredPlaces": "مختارات لك",
   "@featuredPlaces": {
     "description": "Home: featured places section title"
+  },
+  "seeAll": "عرض الكل",
+  "@seeAll": {
+    "description": "Link next to a section title: show everything"
+  },
+  "whatToEat": "ماذا تريد أن تأكل؟",
+  "@whatToEat": {
+    "description": "Discover: title above the category cards"
+  },
+  "allCategoriesTitle": "كل الفئات",
+  "@allCategoriesTitle": {
+    "description": "Discover: card/title for every category"
+  },
+  "directions": "الاتجاهات",
+  "@directions": {
+    "description": "Place detail: open directions in Google Maps"
+  },
+  "callAction": "اتصال",
+  "@callAction": {
+    "description": "Place detail: call the place"
+  },
+  "aboutPlace": "عن المكان",
+  "@aboutPlace": {
+    "description": "Place detail: description title"
+  },
+  "placeInfo": "معلومات المكان",
+  "@placeInfo": {
+    "description": "Place detail: info card title"
+  },
+  "locationLabel": "العنوان والموقع",
+  "@locationLabel": {
+    "description": "Place detail: location row label"
+  },
+  "priceLevelLabel": "مستوى الأسعار",
+  "@priceLevelLabel": {
+    "description": "Place detail: price row label"
+  },
+  "signIn": "تسجيل الدخول",
+  "@signIn": {
+    "description": "UI text"
+  },
+  "signInToSave": "سجّل دخولك لحفظ الأماكن",
+  "@signInToSave": {
+    "description": "UI text"
+  },
+  "signInToReview": "سجّل دخولك لكتابة تقييم",
+  "@signInToReview": {
+    "description": "UI text"
+  },
+  "signInPrompt": "سجّل دخولك لتحفظ أماكنك المفضلة وتقيّم الأماكن.",
+  "@signInPrompt": {
+    "description": "UI text"
+  },
+  "signInFailed": "فشل تسجيل الدخول. حاول مرة أخرى.",
+  "@signInFailed": {
+    "description": "UI text"
+  },
+  "welcomeTitle": "أهلاً بك في دليريا",
+  "@welcomeTitle": {
+    "description": "UI text"
+  },
+  "continueWithGoogle": "المتابعة عبر Google",
+  "@continueWithGoogle": {
+    "description": "UI text"
+  },
+  "signOut": "تسجيل الخروج",
+  "@signOut": {
+    "description": "UI text"
+  },
+  "preferencesTitle": "التفضيلات",
+  "@preferencesTitle": {
+    "description": "UI text"
+  },
+  "languageLabel": "اللغة",
+  "@languageLabel": {
+    "description": "UI text"
+  },
+  "supportTitle": "الدعم",
+  "@supportTitle": {
+    "description": "UI text"
+  },
+  "setupCheck": "فحص الإعدادات",
+  "@setupCheck": {
+    "description": "UI text"
+  },
+  "anonymousUser": "مستخدم دليريا",
+  "@anonymousUser": {
+    "description": "UI text"
+  },
+  "genericError": "حدث خطأ ما. حاول مرة أخرى.",
+  "@genericError": {
+    "description": "UI text"
+  },
+  "savedSignInTitle": "سجّل دخولك لعرض محفوظاتك",
+  "@savedSignInTitle": {
+    "description": "UI text"
+  },
+  "savedEmptyTitle": "لا توجد أماكن محفوظة بعد",
+  "@savedEmptyTitle": {
+    "description": "UI text"
+  },
+  "savedEmptyBody": "اضغط على علامة الحفظ في أي مكان ليظهر هنا.",
+  "@savedEmptyBody": {
+    "description": "UI text"
+  },
+  "reviewsTitle": "التقييمات والآراء",
+  "@reviewsTitle": {
+    "description": "UI text"
+  },
+  "writeReview": "اكتب تقييماً",
+  "@writeReview": {
+    "description": "UI text"
+  },
+  "editReview": "عدّل تقييمك",
+  "@editReview": {
+    "description": "UI text"
+  },
+  "yourRating": "تقييمك",
+  "@yourRating": {
+    "description": "UI text"
+  },
+  "reviewHint": "شاركنا تجربتك (اختياري)",
+  "@reviewHint": {
+    "description": "UI text"
+  },
+  "submitReview": "إرسال",
+  "@submitReview": {
+    "description": "UI text"
+  },
+  "deleteReview": "حذف تقييمي",
+  "@deleteReview": {
+    "description": "UI text"
+  },
+  "noReviewsYet": "كن أول من يقيّم هذا المكان",
+  "@noReviewsYet": {
+    "description": "UI text"
+  },
+  "reviewSaved": "شكراً! تم حفظ تقييمك.",
+  "@reviewSaved": {
+    "description": "UI text"
+  },
+  "reviewDeleted": "تم حذف تقييمك.",
+  "@reviewDeleted": {
+    "description": "UI text"
+  },
+  "openNow": "مفتوح الآن",
+  "@openNow": {
+    "description": "UI text"
+  },
+  "closedNow": "مغلق",
+  "@closedNow": {
+    "description": "UI text"
+  },
+  "hoursLabel": "ساعات العمل",
+  "@hoursLabel": {
+    "description": "UI text"
+  },
+  "notificationsLabel": "الإشعارات",
+  "@notificationsLabel": {
+    "description": "UI text"
+  },
+  "defaultAreaLabel": "المنطقة الافتراضية",
+  "@defaultAreaLabel": {
+    "description": "UI text"
+  },
+  "aboutApp": "عن دليريا",
+  "@aboutApp": {
+    "description": "UI text"
+  },
+  "aboutBody": "دليريا تساعدك على اكتشاف أماكن الطعام في دمشق. الإصدار 1.0، مشروع تخرج.",
+  "@aboutBody": {
+    "description": "UI text"
+  },
+  "close": "إغلاق",
+  "@close": {
+    "description": "UI text"
+  },
+  "savedStat": "محفوظات",
+  "@savedStat": {
+    "description": "UI text"
+  },
+  "ratingsStat": "تقييماتي",
+  "@ratingsStat": {
+    "description": "UI text"
+  },
+  "mapSearchHint": "ابحث في هذه المنطقة",
+  "@mapSearchHint": {
+    "description": "UI text"
+  },
+  "nearestSort": "الأقرب",
+  "@nearestSort": {
+    "description": "UI text"
+  },
+  "adTag": "إعلان",
+  "@adTag": {
+    "description": "Small tag on the ad banner"
   }
 }

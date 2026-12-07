@@ -1,22 +1,29 @@
 // Plain data classes for what the app reads from Supabase.
 
+import 'hours.dart';
+
 class PlaceCategory {
   const PlaceCategory({
     required this.id,
     required this.nameAr,
     required this.nameEn,
+    required this.icon,
     required this.sortOrder,
   });
 
   final int id;
   final String nameAr;
   final String nameEn;
+
+  /// File name part of the category icon, e.g. 'cafes'. Can be null.
+  final String? icon;
   final int sortOrder;
 
   factory PlaceCategory.fromJson(Map<String, dynamic> json) => PlaceCategory(
         id: json['id'] as int,
         nameAr: json['name_ar'] as String,
         nameEn: json['name_en'] as String,
+        icon: json['icon'] as String?,
         sortOrder: (json['sort_order'] as num?)?.toInt() ?? 0,
       );
 }
@@ -80,8 +87,10 @@ class Place {
     required this.searchText,
     required this.categoryNameAr,
     required this.categoryNameEn,
+    required this.categoryIcon,
     required this.areaNameAr,
     required this.areaNameEn,
+    this.hours = const [],
   });
 
   final int id;
@@ -102,10 +111,20 @@ class Place {
   final String searchText;
   final String categoryNameAr;
   final String categoryNameEn;
+  final String? categoryIcon;
   final String areaNameAr;
   final String areaNameEn;
 
-  factory Place.fromJson(Map<String, dynamic> json) {
+  /// Opening periods (empty when the place has none saved).
+  final List<DayHours> hours;
+
+  /// Open now or not; null when the place has no hours.
+  OpenStatus? get openStatus => openStatusOf(hours);
+
+  factory Place.fromJson(
+    Map<String, dynamic> json, {
+    List<DayHours> hours = const [],
+  }) {
     final category = (json['categories'] as Map?) ?? const {};
     final area = (json['areas'] as Map?) ?? const {};
     return Place(
@@ -127,8 +146,10 @@ class Place {
       searchText: (json['search_text'] as String?) ?? '',
       categoryNameAr: (category['name_ar'] as String?) ?? '',
       categoryNameEn: (category['name_en'] as String?) ?? '',
+      categoryIcon: category['icon'] as String?,
       areaNameAr: (area['name_ar'] as String?) ?? '',
       areaNameEn: (area['name_en'] as String?) ?? '',
+      hours: hours,
     );
   }
 }

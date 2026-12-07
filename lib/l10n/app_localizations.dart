@@ -251,8 +251,302 @@ abstract class AppLocalizations {
   /// Home: featured places section title
   ///
   /// In ar, this message translates to:
-  /// **'أماكن مختارة'**
+  /// **'مختارات لك'**
   String get featuredPlaces;
+
+  /// Link next to a section title: show everything
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض الكل'**
+  String get seeAll;
+
+  /// Discover: title above the category cards
+  ///
+  /// In ar, this message translates to:
+  /// **'ماذا تريد أن تأكل؟'**
+  String get whatToEat;
+
+  /// Discover: card/title for every category
+  ///
+  /// In ar, this message translates to:
+  /// **'كل الفئات'**
+  String get allCategoriesTitle;
+
+  /// Place detail: open directions in Google Maps
+  ///
+  /// In ar, this message translates to:
+  /// **'الاتجاهات'**
+  String get directions;
+
+  /// Place detail: call the place
+  ///
+  /// In ar, this message translates to:
+  /// **'اتصال'**
+  String get callAction;
+
+  /// Place detail: description title
+  ///
+  /// In ar, this message translates to:
+  /// **'عن المكان'**
+  String get aboutPlace;
+
+  /// Place detail: info card title
+  ///
+  /// In ar, this message translates to:
+  /// **'معلومات المكان'**
+  String get placeInfo;
+
+  /// Place detail: location row label
+  ///
+  /// In ar, this message translates to:
+  /// **'العنوان والموقع'**
+  String get locationLabel;
+
+  /// Place detail: price row label
+  ///
+  /// In ar, this message translates to:
+  /// **'مستوى الأسعار'**
+  String get priceLevelLabel;
+
+  /// UI text
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل الدخول'**
+  String get signIn;
+
+  /// UI text
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل دخولك لحفظ الأماكن'**
+  String get signInToSave;
+
+  /// UI text
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل دخولك لكتابة تقييم'**
+  String get signInToReview;
+
+  /// UI text
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل دخولك لتحفظ أماكنك المفضلة وتقيّم الأماكن.'**
+  String get signInPrompt;
+
+  /// UI text
+  ///
+  /// In ar, this message translates to:
+  /// **'فشل تسجيل الدخول. حاول مرة أخرى.'**
+  String get signInFailed;
+
+  /// UI text
+  ///
+  /// In ar, this message translates to:
+  /// **'أهلاً بك في دليريا'**
+  String get welcomeTitle;
+
+  /// UI text
+  ///
+  /// In ar, this message translates to:
+  /// **'المتابعة عبر Google'**
+  String get continueWithGoogle;
+
+  /// UI text
+  ///
+  /// In ar, this message translates to:
+  /// **'تسجيل الخروج'**
+  String get signOut;
+
+  /// UI text
+  ///
+  /// In ar, this message translates to:
+  /// **'التفضيلات'**
+  String get preferencesTitle;
+
+  /// UI text
+  ///
+  /// In ar, this message translates to:
+  /// **'اللغة'**
+  String get languageLabel;
+
+  /// UI text
+  ///
+  /// In ar, this message translates to:
+  /// **'الدعم'**
+  String get supportTitle;
+
+  /// UI text
+  ///
+  /// In ar, this message translates to:
+  /// **'فحص الإعدادات'**
+  String get setupCheck;
+
+  /// UI text
+  ///
+  /// In ar, this message translates to:
+  /// **'مستخدم دليريا'**
+  String get anonymousUser;
+
+  /// UI text
+  ///
+  /// In ar, this message translates to:
+  /// **'حدث خطأ ما. حاول مرة أخرى.'**
+  String get genericError;
+
+  /// UI text
+  ///
+  /// In ar, this message translates to:
+  /// **'سجّل دخولك لعرض محفوظاتك'**
+  String get savedSignInTitle;
+
+  /// UI text
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد أماكن محفوظة بعد'**
+  String get savedEmptyTitle;
+
+  /// UI text
+  ///
+  /// In ar, this message translates to:
+  /// **'اضغط على علامة الحفظ في أي مكان ليظهر هنا.'**
+  String get savedEmptyBody;
+
+  /// UI text
+  ///
+  /// In ar, this message translates to:
+  /// **'التقييمات والآراء'**
+  String get reviewsTitle;
+
+  /// UI text
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب تقييماً'**
+  String get writeReview;
+
+  /// UI text
+  ///
+  /// In ar, this message translates to:
+  /// **'عدّل تقييمك'**
+  String get editReview;
+
+  /// UI text
+  ///
+  /// In ar, this message translates to:
+  /// **'تقييمك'**
+  String get yourRating;
+
+  /// UI text
+  ///
+  /// In ar, this message translates to:
+  /// **'شاركنا تجربتك (اختياري)'**
+  String get reviewHint;
+
+  /// UI text
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال'**
+  String get submitReview;
+
+  /// UI text
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف تقييمي'**
+  String get deleteReview;
+
+  /// UI text
+  ///
+  /// In ar, this message translates to:
+  /// **'كن أول من يقيّم هذا المكان'**
+  String get noReviewsYet;
+
+  /// UI text
+  ///
+  /// In ar, this message translates to:
+  /// **'شكراً! تم حفظ تقييمك.'**
+  String get reviewSaved;
+
+  /// UI text
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حذف تقييمك.'**
+  String get reviewDeleted;
+
+  /// UI text
+  ///
+  /// In ar, this message translates to:
+  /// **'مفتوح الآن'**
+  String get openNow;
+
+  /// UI text
+  ///
+  /// In ar, this message translates to:
+  /// **'مغلق'**
+  String get closedNow;
+
+  /// UI text
+  ///
+  /// In ar, this message translates to:
+  /// **'ساعات العمل'**
+  String get hoursLabel;
+
+  /// UI text
+  ///
+  /// In ar, this message translates to:
+  /// **'الإشعارات'**
+  String get notificationsLabel;
+
+  /// UI text
+  ///
+  /// In ar, this message translates to:
+  /// **'المنطقة الافتراضية'**
+  String get defaultAreaLabel;
+
+  /// UI text
+  ///
+  /// In ar, this message translates to:
+  /// **'عن دليريا'**
+  String get aboutApp;
+
+  /// UI text
+  ///
+  /// In ar, this message translates to:
+  /// **'دليريا تساعدك على اكتشاف أماكن الطعام في دمشق. الإصدار 1.0، مشروع تخرج.'**
+  String get aboutBody;
+
+  /// UI text
+  ///
+  /// In ar, this message translates to:
+  /// **'إغلاق'**
+  String get close;
+
+  /// UI text
+  ///
+  /// In ar, this message translates to:
+  /// **'محفوظات'**
+  String get savedStat;
+
+  /// UI text
+  ///
+  /// In ar, this message translates to:
+  /// **'تقييماتي'**
+  String get ratingsStat;
+
+  /// UI text
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث في هذه المنطقة'**
+  String get mapSearchHint;
+
+  /// UI text
+  ///
+  /// In ar, this message translates to:
+  /// **'الأقرب'**
+  String get nearestSort;
+
+  /// Small tag on the ad banner
+  ///
+  /// In ar, this message translates to:
+  /// **'إعلان'**
+  String get adTag;
 }
 
 class _AppLocalizationsDelegate

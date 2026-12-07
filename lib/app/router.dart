@@ -1,13 +1,12 @@
 import 'package:go_router/go_router.dart';
 
+import '../features/auth/account_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/map/map_screen.dart';
 import '../features/places/discover_screen.dart';
 import '../features/places/place_detail_screen.dart';
-import '../features/setup_check/setup_check_screen.dart';
-import '../l10n/app_localizations.dart';
+import '../features/saved/saved_screen.dart';
 import 'app_shell.dart';
-import 'placeholder_screen.dart';
 import 'routes.dart';
 
 export 'routes.dart';
@@ -50,10 +49,7 @@ final GoRouter appRouter = GoRouter(
           routes: [
             GoRoute(
               path: AppRoutes.saved,
-              // Not built yet (needs sign-in).
-              builder: (context, state) => PlaceholderScreen(
-                title: AppLocalizations.of(context).navSaved,
-              ),
+              builder: (context, state) => const SavedScreen(),
             ),
           ],
         ),
@@ -61,9 +57,7 @@ final GoRouter appRouter = GoRouter(
           routes: [
             GoRoute(
               path: AppRoutes.account,
-              // Temporary: the setup-check screen keeps the Google sign-in
-              // and Maps checks reachable until the real Account screen exists.
-              builder: (context, state) => const SetupCheckScreen(),
+              builder: (context, state) => const AccountScreen(),
             ),
           ],
         ),

@@ -122,6 +122,7 @@ class _AreaPickerSheetState extends State<AreaPickerSheet> {
     return ListView(
       children: [
         ListTile(
+          leading: const Icon(Icons.map_outlined, color: AppTheme.wine),
           title: Text(l10n.allAreas),
           trailing: selected == null
               ? const Icon(Icons.check, color: AppTheme.wine)
@@ -170,6 +171,7 @@ class _AreaPickerSheetState extends State<AreaPickerSheet> {
       );
 
   Widget _areaTile(Area a, int? selected) => ListTile(
+        leading: const Icon(Icons.place_outlined, color: AppTheme.teal),
         title: Text(_name(a)),
         trailing: selected == a.id
             ? const Icon(Icons.check, color: AppTheme.wine)

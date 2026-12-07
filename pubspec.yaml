@@ -31,6 +31,12 @@ dependencies:
   flutter_svg: ^2.0.10
   go_router: ^18.1.5
 
+  # Open Google Maps directions and the phone dialer
+  url_launcher: ^6.3.1
+
+  # Small settings kept on the phone (language, default area)
+  shared_preferences: ^2.3.0
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -45,6 +51,8 @@ flutter:
   assets:
     - assets/branding/dalyria_pin.svg
     - assets/branding/dalyria_ring.svg
+    # Category icons (V3 design): normal and _selected variants
+    - assets/icons/categories/
 
   # Tajawal font (SIL Open Font License, see assets/fonts/OFL.txt).
   fonts:

@@ -1,21 +1,23 @@
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/routes.dart';
 import '../../core/localized_text.dart';
 import '../../core/theme/app_theme.dart';
-import '../../core/widgets/dalyria_chip.dart';
 import '../../core/widgets/load_error_view.dart';
 import '../../l10n/app_localizations.dart';
-import '../places/category_icons.dart';
 import '../places/data/catalog.dart';
 import '../places/data/discover_filters.dart';
 import '../places/data/models.dart';
 import '../places/data/places_repository.dart';
+import '../places/widgets/area_picker_sheet.dart';
+import '../places/widgets/category_glyph.dart';
 import '../places/widgets/place_card.dart';
+import 'widgets/ad_banner.dart';
 
-/// Home tab: welcome card with a search bar, categories, popular areas and
-/// a few featured places. Tapping one opens Discover already filtered.
+/// Home tab, as in the V4 design: pin and area at the top, search bar,
+/// category icons, then "picked for you".
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -29,18 +31,19 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
+    _load();
+  }
+
+  void _load() {
     _future = placesRepository.catalog();
   }
 
   void _retry() {
     placesRepository.refresh();
-    setState(() {
-      _future = placesRepository.catalog();
-    });
+    setState(_load);
   }
 
-  void _openDiscover({int? areaId, int? categoryId}) {
-    discoverFilters.areaId.value = areaId;
+  void _openDiscover({int? categoryId}) {
     discoverFilters.categoryId.value = categoryId;
     context.go(AppRoutes.discover);
   }
@@ -50,221 +53,281 @@ class _HomeScreenState extends State<HomeScreen> {
     final l10n = AppLocalizations.of(context);
     return Scaffold(
       body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
-          children: [
-            _WelcomeCard(onSearch: () => _openDiscover()),
-            const SizedBox(height: 20),
-            FutureBuilder<Catalog>(
-              future: _future,
-              builder: (context, snapshot) {
-                if (snapshot.connectionState != ConnectionState.done) {
-                  return const Padding(
-                    padding: EdgeInsets.all(24),
-                    child: Center(child: CircularProgressIndicator()),
-                  );
-                }
-                if (snapshot.hasError) {
-                  return LoadErrorView(
-                    onRetry: _retry,
-                    details: '${snapshot.error}',
-                  );
-                }
-                final catalog = snapshot.requireData;
-                final popular = catalog.popularAreas;
-                final featured = catalog.places.take(4).toList();
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+        child: FutureBuilder<Catalog>(
+          future: _future,
+          builder: (context, snapshot) {
+            if (snapshot.connectionState != ConnectionState.done) {
+              return const Center(child: CircularProgressIndicator());
+            }
+            if (snapshot.hasError) {
+              return LoadErrorView(onRetry: _retry, details: '${snapshot.error}');
+            }
+            final catalog = snapshot.requireData;
+            return ListView(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+              children: [
+                _Header(catalog: catalog),
+                const SizedBox(height: 16),
+                _SearchBar(
+                  hint: l10n.searchPlacesHint,
+                  onTap: () => _openDiscover(),
+                ),
+                const SizedBox(height: 18),
+                AdBanner(
+                  onCategory: (iconName) {
+                    int? id;
+                    for (final c in catalog.categories) {
+                      if (c.icon == iconName) id = c.id;
+                    }
+                    _openDiscover(categoryId: id);
+                  },
+                ),
+                const SizedBox(height: 18),
+                _CategoryRow(
+                  categories: catalog.categories,
+                  onTap: (c) => _openDiscover(categoryId: c.id),
+                ),
+                const SizedBox(height: 22),
+                Row(
                   children: [
-                    _title(l10n.browseByCategory),
-                    _CategoryGrid(
-                      categories: catalog.categories,
-                      onTap: (c) => _openDiscover(categoryId: c.id),
-                    ),
-                    if (popular.isNotEmpty) ...[
-                      const SizedBox(height: 24),
-                      _title(l10n.popularAreas),
-                      Wrap(
-                        spacing: 8,
-                        runSpacing: 8,
-                        children: [
-                          for (final a in popular)
-                            DalyriaChip(
-                              icon: Icons.place_outlined,
-                              label: pickText(context, a.nameAr, a.nameEn),
-                              onTap: () => _openDiscover(areaId: a.id),
-                            ),
-                        ],
+                    Expanded(
+                      child: Text(
+                        l10n.featuredPlaces,
+                        style: const TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.w700,
+                          color: AppTheme.charcoal,
+                        ),
                       ),
-                    ],
-                    if (featured.isNotEmpty) ...[
-                      const SizedBox(height: 24),
-                      _title(l10n.featuredPlaces),
-                      for (final p in featured)
-                        PlaceCard(place: p, horizontalPadding: 0),
-                    ],
+                    ),
+                    TextButton(
+                      onPressed: () => _openDiscover(),
+                      child: Text(
+                        l10n.seeAll,
+                        style: const TextStyle(
+                          color: AppTheme.wine,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
                   ],
-                );
-              },
-            ),
-          ],
+                ),
+                const SizedBox(height: 8),
+                _FeaturedRow(catalog: catalog),
+              ],
+            );
+          },
         ),
       ),
     );
   }
-
-  Widget _title(String text) => Padding(
-        padding: const EdgeInsets.only(bottom: 12),
-        child: Text(
-          text,
-          style: const TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.w700,
-            color: AppTheme.charcoal,
-          ),
-        ),
-      );
 }
 
-/// Wine card at the top: where you are, a line of welcome, a search bar.
-class _WelcomeCard extends StatelessWidget {
-  const _WelcomeCard({required this.onSearch});
+/// Pin logo, "your current location" and the chosen area. Tap = area picker.
+class _Header extends StatelessWidget {
+  const _Header({required this.catalog});
 
-  final VoidCallback onSearch;
+  final Catalog catalog;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(24),
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [AppTheme.wineLight, AppTheme.wineDark],
-        ),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              const Icon(Icons.place, size: 16, color: AppTheme.sand),
-              const SizedBox(width: 4),
-              Text(
-                l10n.currentLocation,
-                style: const TextStyle(fontSize: 12, color: AppTheme.sandTint),
-              ),
-            ],
-          ),
-          const SizedBox(height: 4),
-          Text(
-            l10n.cityDamascus,
-            style: const TextStyle(
-              fontSize: 28,
-              fontWeight: FontWeight.w700,
-              color: Colors.white,
-            ),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            l10n.homeTagline,
-            style: const TextStyle(fontSize: 15, color: AppTheme.sandTint),
-          ),
-          const SizedBox(height: 18),
-          Material(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(14),
-            child: InkWell(
-              borderRadius: BorderRadius.circular(14),
-              onTap: onSearch,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
-                child: Row(
+    return ListenableBuilder(
+      listenable: discoverFilters.areaId,
+      builder: (context, _) {
+        final areaId = discoverFilters.areaId.value;
+        final area = areaId == null ? null : catalog.areaById(areaId);
+        final city = l10n.cityDamascus;
+        final label = area == null
+            ? city
+            : '${pickText(context, area.nameAr, area.nameEn)}${isArabic(context) ? '،' : ','} $city';
+        return Row(
+          children: [
+            SvgPicture.asset('assets/branding/dalyria_pin.svg', height: 46),
+            const SizedBox(width: 12),
+            Expanded(
+              child: InkWell(
+                borderRadius: BorderRadius.circular(10),
+                onTap: () => showAreaPicker(context, catalog),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Icon(Icons.search, color: AppTheme.wine),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Text(
-                        l10n.searchPlacesHint,
-                        style: const TextStyle(color: AppTheme.softText),
+                    Text(
+                      l10n.currentLocation,
+                      style: const TextStyle(
+                        fontSize: 12,
+                        color: AppTheme.softText,
                       ),
+                    ),
+                    Row(
+                      children: [
+                        Flexible(
+                          child: Text(
+                            label,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.w700,
+                              color: AppTheme.charcoal,
+                            ),
+                          ),
+                        ),
+                        const Icon(
+                          Icons.keyboard_arrow_down,
+                          color: AppTheme.wine,
+                        ),
+                      ],
                     ),
                   ],
                 ),
               ),
             ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+class _SearchBar extends StatelessWidget {
+  const _SearchBar({required this.hint, required this.onTap});
+
+  final String hint;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: Colors.white,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(18),
+        side: const BorderSide(color: AppTheme.line),
+      ),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(18),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  hint,
+                  style: const TextStyle(color: AppTheme.softText, fontSize: 15),
+                ),
+              ),
+              const Icon(Icons.search, color: AppTheme.teal),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }
 }
 
-/// Four categories per row, each with its icon.
-class _CategoryGrid extends StatelessWidget {
-  const _CategoryGrid({required this.categories, required this.onTap});
+/// A row of category tiles (icon in a white box, name below). Scrolls sideways.
+class _CategoryRow extends StatelessWidget {
+  const _CategoryRow({required this.categories, required this.onTap});
 
   final List<PlaceCategory> categories;
   final ValueChanged<PlaceCategory> onTap;
 
   @override
   Widget build(BuildContext context) {
-    return GridView.count(
-      crossAxisCount: 4,
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      mainAxisSpacing: 10,
-      crossAxisSpacing: 10,
-      childAspectRatio: 0.82,
-      children: [
-        for (final c in categories)
-          Material(
-            color: Colors.white,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(16),
-              side: const BorderSide(color: AppTheme.line),
-            ),
-            child: InkWell(
-              borderRadius: BorderRadius.circular(16),
-              onTap: () => onTap(c),
-              child: Padding(
-                padding: const EdgeInsets.all(6),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Container(
-                      width: 44,
-                      height: 44,
-                      decoration: const BoxDecoration(
-                        color: AppTheme.sandTint,
-                        shape: BoxShape.circle,
-                      ),
-                      child: Icon(
-                        categoryIcon(c.nameEn),
-                        color: AppTheme.wine,
-                        size: 24,
+    return SizedBox(
+      height: 112,
+      child: ListView.separated(
+        scrollDirection: Axis.horizontal,
+        itemCount: categories.length,
+        separatorBuilder: (_, _) => const SizedBox(width: 14),
+        itemBuilder: (context, i) {
+          final c = categories[i];
+          return SizedBox(
+            width: 76,
+            child: Column(
+              children: [
+                Material(
+                  color: Colors.white,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(22),
+                    side: const BorderSide(color: AppTheme.line),
+                  ),
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(22),
+                    onTap: () => onTap(c),
+                    child: SizedBox(
+                      width: 76,
+                      height: 76,
+                      child: Center(
+                        child: CategoryGlyph(
+                          icon: c.icon,
+                          nameEn: c.nameEn,
+                          size: 38,
+                        ),
                       ),
                     ),
-                    const SizedBox(height: 6),
-                    Text(
-                      pickText(context, c.nameAr, c.nameEn),
-                      maxLines: 2,
-                      textAlign: TextAlign.center,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w500,
-                        color: AppTheme.charcoal,
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
+                const SizedBox(height: 8),
+                Text(
+                  pickText(context, c.nameAr, c.nameEn),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w500,
+                    color: AppTheme.charcoal,
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+/// Horizontal list of featured places (follows the chosen area).
+class _FeaturedRow extends StatelessWidget {
+  const _FeaturedRow({required this.catalog});
+
+  final Catalog catalog;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return ListenableBuilder(
+      listenable: discoverFilters.areaId,
+      builder: (context, _) {
+        final areaId = discoverFilters.areaId.value;
+        final ids = areaId == null ? null : catalog.areaIdsFor(areaId);
+        final places = catalog.places
+            .where((p) => ids == null || ids.contains(p.areaId))
+            .take(8)
+            .toList();
+        if (places.isEmpty) {
+          return Padding(
+            padding: const EdgeInsets.all(24),
+            child: Center(
+              child: Text(
+                l10n.noPlacesFound,
+                style: const TextStyle(color: AppTheme.softText),
               ),
             ),
+          );
+        }
+        return SizedBox(
+          height: 236,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            itemCount: places.length,
+            separatorBuilder: (_, _) => const SizedBox(width: 14),
+            itemBuilder: (context, i) => FeaturedPlaceCard(place: places[i]),
           ),
-      ],
+        );
+      },
     );
   }
 }
