@@ -27,5 +27,77 @@
   "currentLocation": "موقعك الحالي",
   "@currentLocation": {
     "description": "Small grey label above the area name in the Home header"
+  },
+  "searchPlacesHint": "ابحث عن مكان أو منطقة",
+  "@searchPlacesHint": {
+    "description": "Hint in the Discover search field"
+  },
+  "searchAreaHint": "ابحث عن منطقة",
+  "@searchAreaHint": {
+    "description": "Hint in the area picker search field"
+  },
+  "chooseArea": "اختر المنطقة",
+  "@chooseArea": {
+    "description": "Title of the area picker"
+  },
+  "allAreas": "جميع المناطق",
+  "@allAreas": {
+    "description": "Area picker: no area filter"
+  },
+  "popularAreas": "مناطق شائعة",
+  "@popularAreas": {
+    "description": "Section title: popular area chips"
+  },
+  "otherAreas": "مناطق أخرى",
+  "@otherAreas": {
+    "description": "Section title: neighborhoods without a confirmed district"
+  },
+  "allCategories": "الكل",
+  "@allCategories": {
+    "description": "Category chip: no category filter"
+  },
+  "noPlacesFound": "لا توجد أماكن مطابقة",
+  "@noPlacesFound": {
+    "description": "Empty list message"
+  },
+  "noAreasFound": "لا توجد مناطق مطابقة",
+  "@noAreasFound": {
+    "description": "Empty area search message"
+  },
+  "loadError": "تعذر تحميل البيانات",
+  "@loadError": {
+    "description": "Shown when loading from the server fails"
+  },
+  "retry": "إعادة المحاولة",
+  "@retry": {
+    "description": "Retry button"
+  },
+  "placeDetails": "تفاصيل المكان",
+  "@placeDetails": {
+    "description": "Title of the place detail screen"
+  },
+  "addressLabel": "العنوان",
+  "@addressLabel": {
+    "description": "Place detail: address label"
+  },
+  "phoneLabel": "الهاتف",
+  "@phoneLabel": {
+    "description": "Place detail: phone label"
+  },
+  "noRatingsYet": "لا توجد تقييمات بعد",
+  "@noRatingsYet": {
+    "description": "Shown when a place has no ratings"
+  },
+  "browseByCategory": "تصفح حسب الفئة",
+  "@browseByCategory": {
+    "description": "Home: categories section title"
+  },
+  "homeTagline": "اكتشف أماكن الطعام في دمشق",
+  "@homeTagline": {
+    "description": "Home: short welcome line"
+  },
+  "cityDamascus": "دمشق",
+  "@cityDamascus": {
+    "description": "City name on Home"
   }
 }

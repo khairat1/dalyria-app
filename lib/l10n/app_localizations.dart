@@ -139,6 +139,114 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'موقعك الحالي'**
   String get currentLocation;
+
+  /// Hint in the Discover search field
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث عن مكان أو منطقة'**
+  String get searchPlacesHint;
+
+  /// Hint in the area picker search field
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث عن منطقة'**
+  String get searchAreaHint;
+
+  /// Title of the area picker
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر المنطقة'**
+  String get chooseArea;
+
+  /// Area picker: no area filter
+  ///
+  /// In ar, this message translates to:
+  /// **'جميع المناطق'**
+  String get allAreas;
+
+  /// Section title: popular area chips
+  ///
+  /// In ar, this message translates to:
+  /// **'مناطق شائعة'**
+  String get popularAreas;
+
+  /// Section title: neighborhoods without a confirmed district
+  ///
+  /// In ar, this message translates to:
+  /// **'مناطق أخرى'**
+  String get otherAreas;
+
+  /// Category chip: no category filter
+  ///
+  /// In ar, this message translates to:
+  /// **'الكل'**
+  String get allCategories;
+
+  /// Empty list message
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد أماكن مطابقة'**
+  String get noPlacesFound;
+
+  /// Empty area search message
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد مناطق مطابقة'**
+  String get noAreasFound;
+
+  /// Shown when loading from the server fails
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذر تحميل البيانات'**
+  String get loadError;
+
+  /// Retry button
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة المحاولة'**
+  String get retry;
+
+  /// Title of the place detail screen
+  ///
+  /// In ar, this message translates to:
+  /// **'تفاصيل المكان'**
+  String get placeDetails;
+
+  /// Place detail: address label
+  ///
+  /// In ar, this message translates to:
+  /// **'العنوان'**
+  String get addressLabel;
+
+  /// Place detail: phone label
+  ///
+  /// In ar, this message translates to:
+  /// **'الهاتف'**
+  String get phoneLabel;
+
+  /// Shown when a place has no ratings
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد تقييمات بعد'**
+  String get noRatingsYet;
+
+  /// Home: categories section title
+  ///
+  /// In ar, this message translates to:
+  /// **'تصفح حسب الفئة'**
+  String get browseByCategory;
+
+  /// Home: short welcome line
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتشف أماكن الطعام في دمشق'**
+  String get homeTagline;
+
+  /// City name on Home
+  ///
+  /// In ar, this message translates to:
+  /// **'دمشق'**
+  String get cityDamascus;
 }
 
 class _AppLocalizationsDelegate

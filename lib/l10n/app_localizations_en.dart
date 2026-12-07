@@ -29,4 +29,58 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get currentLocation => 'Your current location';
+
+  @override
+  String get searchPlacesHint => 'Search for a place or area';
+
+  @override
+  String get searchAreaHint => 'Search for an area';
+
+  @override
+  String get chooseArea => 'Choose area';
+
+  @override
+  String get allAreas => 'All Areas';
+
+  @override
+  String get popularAreas => 'Popular Areas';
+
+  @override
+  String get otherAreas => 'Other Areas';
+
+  @override
+  String get allCategories => 'All';
+
+  @override
+  String get noPlacesFound => 'No places match your search';
+
+  @override
+  String get noAreasFound => 'No areas match your search';
+
+  @override
+  String get loadError => 'Could not load the data';
+
+  @override
+  String get retry => 'Try again';
+
+  @override
+  String get placeDetails => 'Place details';
+
+  @override
+  String get addressLabel => 'Address';
+
+  @override
+  String get phoneLabel => 'Phone';
+
+  @override
+  String get noRatingsYet => 'No ratings yet';
+
+  @override
+  String get browseByCategory => 'Browse by category';
+
+  @override
+  String get homeTagline => 'Discover food places in Damascus';
+
+  @override
+  String get cityDamascus => 'Damascus';
 }
