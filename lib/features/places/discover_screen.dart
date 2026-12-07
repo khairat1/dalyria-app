@@ -3,8 +3,10 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/localized_text.dart';
 import '../../core/search/normalize_search.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/dalyria_chip.dart';
 import '../../core/widgets/load_error_view.dart';
 import '../../l10n/app_localizations.dart';
+import 'category_icons.dart';
 import 'data/catalog.dart';
 import 'data/discover_filters.dart';
 import 'data/models.dart';
@@ -179,12 +181,35 @@ class _AreaButton extends StatelessWidget {
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-      child: Align(
-        alignment: AlignmentDirectional.centerStart,
-        child: OutlinedButton.icon(
-          onPressed: () => showAreaPicker(context, catalog),
-          icon: const Icon(Icons.place_outlined, size: 18),
-          label: Text(label),
+      child: Material(
+        color: Colors.white,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+          side: const BorderSide(color: AppTheme.line),
+        ),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(12),
+          onTap: () => showAreaPicker(context, catalog),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+            child: Row(
+              children: [
+                const Icon(Icons.place, size: 20, color: AppTheme.wine),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    label,
+                    style: const TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w500,
+                      color: AppTheme.charcoal,
+                    ),
+                  ),
+                ),
+                const Icon(Icons.keyboard_arrow_down, color: AppTheme.softText),
+              ],
+            ),
+          ),
         ),
       ),
     );
@@ -203,26 +228,27 @@ class _CategoryChips extends StatelessWidget {
     final selected = discoverFilters.categoryId.value;
 
     return SizedBox(
-      height: 52,
+      height: 58,
       child: ListView(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         children: [
           Padding(
             padding: const EdgeInsetsDirectional.only(end: 8),
-            child: ChoiceChip(
-              label: Text(l10n.allCategories),
+            child: DalyriaChip(
+              label: l10n.allCategories,
               selected: selected == null,
-              onSelected: (_) => discoverFilters.categoryId.value = null,
+              onTap: () => discoverFilters.categoryId.value = null,
             ),
           ),
           for (final c in catalog.categories)
             Padding(
               padding: const EdgeInsetsDirectional.only(end: 8),
-              child: ChoiceChip(
-                label: Text(pickText(context, c.nameAr, c.nameEn)),
+              child: DalyriaChip(
+                icon: categoryIcon(c.nameEn),
+                label: pickText(context, c.nameAr, c.nameEn),
                 selected: selected == c.id,
-                onSelected: (_) => discoverFilters.categoryId.value = c.id,
+                onTap: () => discoverFilters.categoryId.value = c.id,
               ),
             ),
         ],

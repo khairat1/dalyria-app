@@ -99,5 +99,9 @@
   "cityDamascus": "دمشق",
   "@cityDamascus": {
     "description": "City name on Home"
+  },
+  "featuredPlaces": "أماكن مختارة",
+  "@featuredPlaces": {
+    "description": "Home: featured places section title"
   }
 }

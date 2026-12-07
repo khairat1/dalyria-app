@@ -83,4 +83,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get cityDamascus => 'دمشق';
+
+  @override
+  String get featuredPlaces => 'أماكن مختارة';
 }

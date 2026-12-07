@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/localized_text.dart';
 import '../../../core/search/normalize_search.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/widgets/dalyria_chip.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/catalog.dart';
 import '../data/discover_filters.dart';
@@ -137,10 +138,10 @@ class _AreaPickerSheetState extends State<AreaPickerSheet> {
               runSpacing: 8,
               children: [
                 for (final a in popular)
-                  ChoiceChip(
-                    label: Text(_name(a)),
+                  DalyriaChip(
+                    label: _name(a),
                     selected: selected == a.id,
-                    onSelected: (_) => _select(a.id),
+                    onTap: () => _select(a.id),
                   ),
               ],
             ),

@@ -83,4 +83,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cityDamascus => 'Damascus';
+
+  @override
+  String get featuredPlaces => 'Featured places';
 }

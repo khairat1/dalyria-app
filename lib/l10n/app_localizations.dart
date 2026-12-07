@@ -247,6 +247,12 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'دمشق'**
   String get cityDamascus;
+
+  /// Home: featured places section title
+  ///
+  /// In ar, this message translates to:
+  /// **'أماكن مختارة'**
+  String get featuredPlaces;
 }
 
 class _AppLocalizationsDelegate

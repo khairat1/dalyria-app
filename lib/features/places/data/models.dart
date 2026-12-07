@@ -1,4 +1,4 @@
-/// Plain data classes for what the app reads from Supabase.
+// Plain data classes for what the app reads from Supabase.
 
 class PlaceCategory {
   const PlaceCategory({
