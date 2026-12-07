@@ -6,6 +6,7 @@ import '../../../core/localized_text.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/models.dart';
+import '../place_images.dart';
 import '../../saved/widgets/save_button.dart';
 import 'category_glyph.dart';
 import 'open_status_pill.dart';
@@ -153,7 +154,11 @@ class FeaturedPlaceCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              PlaceHero(height: 120, nameEn: place.categoryNameEn),
+              PlaceHero(
+                height: 120,
+                nameEn: place.categoryNameEn,
+                image: placeImageFor(place),
+              ),
               Padding(
                 padding: const EdgeInsets.all(14),
                 child: Column(

@@ -53,6 +53,10 @@ flutter:
     - assets/branding/dalyria_ring.svg
     # Category icons (V3 design): normal and _selected variants
     - assets/icons/categories/
+    # Ad banner pictures (test images)
+    - assets/images/banners/
+    # Test pictures of places
+    - assets/images/places/
 
   # Tajawal font (SIL Open Font License, see assets/fonts/OFL.txt).
   fonts:

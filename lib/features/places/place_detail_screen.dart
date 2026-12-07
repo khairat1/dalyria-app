@@ -11,6 +11,7 @@ import '../saved/widgets/save_button.dart';
 import 'data/catalog.dart';
 import 'data/models.dart';
 import 'data/places_repository.dart';
+import 'place_images.dart';
 import 'widgets/hours_info_row.dart';
 import 'widgets/open_status_pill.dart';
 import 'widgets/place_card.dart';
@@ -136,6 +137,7 @@ class _PlaceViewState extends State<_PlaceView> {
                     height: 280,
                     nameEn: place.categoryNameEn,
                     iconSize: 96,
+                    image: placeImageFor(place),
                   ),
                 ),
                 Positioned(

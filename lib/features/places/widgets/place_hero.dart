@@ -11,14 +11,35 @@ class PlaceHero extends StatelessWidget {
     required this.height,
     required this.nameEn,
     this.iconSize = 56,
+    this.image,
   });
 
   final double height;
   final String nameEn;
   final double iconSize;
 
+  /// Asset path of a picture. When null (or if it fails to load) the sand
+  /// block with the category icon is shown.
+  final String? image;
+
   @override
   Widget build(BuildContext context) {
+    final picture = image;
+    if (picture != null) {
+      return SizedBox(
+        height: height,
+        width: double.infinity,
+        child: Image.asset(
+          picture,
+          fit: BoxFit.cover,
+          errorBuilder: (context, error, stack) => _sand(),
+        ),
+      );
+    }
+    return _sand();
+  }
+
+  Widget _sand() {
     return Container(
       height: height,
       width: double.infinity,

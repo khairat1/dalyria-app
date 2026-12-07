@@ -18,6 +18,7 @@ class _Ad {
     required this.ctaAr,
     required this.ctaEn,
     required this.icon,
+    required this.image,
     required this.categoryIcon,
     required this.colors,
   });
@@ -31,6 +32,9 @@ class _Ad {
   final String ctaAr;
   final String ctaEn;
   final IconData icon;
+
+  /// Picture shown behind the text (the gradient shows if it fails to load).
+  final String image;
 
   /// Category icon name (e.g. 'sweets') the button opens in Discover.
   final String categoryIcon;
@@ -48,6 +52,7 @@ const _ads = [
     ctaAr: 'استكشف',
     ctaEn: 'Explore',
     icon: Icons.lunch_dining,
+    image: 'assets/images/banners/banner_burger.jpg',
     categoryIcon: 'fast_food',
     colors: [Color(0xFFF2A33C), Color(0xFF4A1F0E)],
   ),
@@ -61,6 +66,7 @@ const _ads = [
     ctaAr: 'استكشف',
     ctaEn: 'Explore',
     icon: Icons.cake_outlined,
+    image: 'assets/images/banners/banner_sweets.jpg',
     categoryIcon: 'sweets',
     colors: [Color(0xFF8E3050), Color(0xFF3A1020)],
   ),
@@ -74,6 +80,7 @@ const _ads = [
     ctaAr: 'استكشف',
     ctaEn: 'Explore',
     icon: Icons.coffee_outlined,
+    image: 'assets/images/banners/banner_cafes.jpg',
     categoryIcon: 'cafes',
     colors: [Color(0xFF3F9A94), Color(0xFF14403D)],
   ),
@@ -179,6 +186,28 @@ class _AdSlide extends StatelessWidget {
       ),
       child: Stack(
         children: [
+          Positioned.fill(
+            child: Image.asset(
+              ad.image,
+              fit: BoxFit.cover,
+              errorBuilder: (context, error, stack) => const SizedBox.shrink(),
+            ),
+          ),
+          // Dark fade so the white text can be read on top of any picture.
+          Positioned.fill(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: AlignmentDirectional.centerStart,
+                  end: AlignmentDirectional.centerEnd,
+                  colors: [
+                    Colors.black.withValues(alpha: 0.72),
+                    Colors.black.withValues(alpha: 0.30),
+                  ],
+                ),
+              ),
+            ),
+          ),
           Padding(
             padding: const EdgeInsets.fromLTRB(18, 14, 18, 14),
             child: Row(
@@ -241,16 +270,7 @@ class _AdSlide extends StatelessWidget {
                     ),
                   ),
                 ),
-                Expanded(
-                  flex: 2,
-                  child: Center(
-                    child: Icon(
-                      ad.icon,
-                      size: 84,
-                      color: const Color(0xFFF7F1EA).withValues(alpha: 0.85),
-                    ),
-                  ),
-                ),
+                const Spacer(flex: 2),
               ],
             ),
           ),
